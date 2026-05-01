@@ -9,6 +9,7 @@ from typing import Union
 from facetorch.base import BaseReader
 from facetorch.datastruct import ImageData
 from facetorch.logger import LoggerJsonFile
+from facetorch.utils import numpy_to_chw_tensor
 
 logger = LoggerJsonFile().logger
 
@@ -71,11 +72,7 @@ class UniversalReader(BaseReader):
         return self.process_tensor(tensor, fix_img_size)
 
     def read_numpy_array(self, array: np.ndarray, fix_img_size: bool) -> ImageData:
-        image_tensor = torch.from_numpy(array).float()
-        if image_tensor.ndim == 3 and image_tensor.shape[2] == 3:
-            image_tensor = image_tensor.permute(2, 0, 1).contiguous()
-        else:
-            raise ValueError(f"Unsupported numpy array shape: {image_tensor.shape}")
+        image_tensor = numpy_to_chw_tensor(array)
         return self.process_tensor(image_tensor, fix_img_size)
 
     def read_image_from_bytes(

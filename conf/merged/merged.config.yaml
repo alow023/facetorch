@@ -2,7 +2,7 @@ analyzer:
   device: cpu
   optimize_transforms: true
   reader:
-    _target_: facetorch.analyzer.reader.ImageReader
+    _target_: facetorch.analyzer.reader.UniversalReader
     device:
       _target_: torch.device
       type: ${analyzer.device}
@@ -11,18 +11,22 @@ analyzer:
       _target_: torchvision.transforms.Compose
       transforms:
       - _target_: facetorch.transforms.SquarePad
-      - _target_: torchvision.transforms.Resize        
+      - _target_: torchvision.transforms.Resize
         size:
         - 1080
-        antialias: True
+        antialias: true
   detector:
     _target_: facetorch.analyzer.detector.FaceDetector
     downloader:
       _target_: facetorch.downloader.DownloaderHuggingFace
       file_id: 1eMuOdGkiNCOUTiEbKKoPCHGCuDgiKeNC
-      path_local: /opt/facetorch/models/torchscript/detector/1/model.pt
+      path_local: /opt/facetorch/models/exported/detector/1/model.pt2
       repo_id: tomas-gajarsky/facetorch-detector-retinaface
-      filename: model.pt
+      filename: model.pt2
+      export_filenames_by_torch_minor:
+        '2.3': model-torch2.3.pt2
+        '2.6': model-torch2.6.pt2
+        '2.11': model-torch2.11.pt2
     device:
       _target_: torch.device
       type: ${analyzer.device}
@@ -91,11 +95,11 @@ analyzer:
         - 255.0
         - 255.0
         - 255.0
-      - _target_: torchvision.transforms.Resize        
+      - _target_: torchvision.transforms.Resize
         size:
         - 380
         - 380
-        antialias: True
+        antialias: true
     device:
       _target_: torch.device
       type: ${analyzer.device}
@@ -106,9 +110,13 @@ analyzer:
       downloader:
         _target_: facetorch.downloader.DownloaderHuggingFace
         file_id: 19h3kqar1wlELAmM5hDyj9tlrUh8yjrCl
-        path_local: /opt/facetorch/models/torchscript/predictor/embed/1/model.pt
+        path_local: /opt/facetorch/models/exported/predictor/embed/1/model.pt2
         repo_id: tomas-gajarsky/facetorch-embed-resnet-50
-        filename: model.pt
+        filename: model.pt2
+        export_filenames_by_torch_minor:
+          '2.3': model-torch2.3.pt2
+          '2.6': model-torch2.6.pt2
+          '2.11': model-torch2.11.pt2
       device:
         _target_: torch.device
         type: ${analyzer.device}
@@ -117,11 +125,11 @@ analyzer:
         transform:
           _target_: torchvision.transforms.Compose
           transforms:
-          - _target_: torchvision.transforms.Resize            
+          - _target_: torchvision.transforms.Resize
             size:
             - 244
             - 244
-            antialias: True
+            antialias: true
           - _target_: torchvision.transforms.Normalize
             mean:
             - 0.485
@@ -150,9 +158,13 @@ analyzer:
       downloader:
         _target_: facetorch.downloader.DownloaderHuggingFace
         file_id: 1WI-mP_0mGW31OHfriPUsuFS_usYh_W8p
-        path_local: /opt/facetorch/models/torchscript/predictor/verify/2/model.pt
+        path_local: /opt/facetorch/models/exported/predictor/verify/2/model.pt2
         repo_id: tomas-gajarsky/facetorch-verify-adaface
-        filename: model.pt
+        filename: model.pt2
+        export_filenames_by_torch_minor:
+          '2.3': model-torch2.3.pt2
+          '2.6': model-torch2.6.pt2
+          '2.11': model-torch2.11.pt2
       device:
         _target_: torch.device
         type: ${analyzer.device}
@@ -161,11 +173,11 @@ analyzer:
         transform:
           _target_: torchvision.transforms.Compose
           transforms:
-          - _target_: torchvision.transforms.Resize        
+          - _target_: torchvision.transforms.Resize
             size:
             - 112
             - 112
-            antialias: True
+            antialias: true
           - _target_: torchvision.transforms.Normalize
             mean:
             - 0.5
@@ -194,9 +206,13 @@ analyzer:
       downloader:
         _target_: facetorch.downloader.DownloaderHuggingFace
         file_id: 1xoB5VYOd0XLjb-rQqqHWCkQvma4NytEd
-        path_local: /opt/facetorch/models/torchscript/predictor/fer/2/model.pt
+        path_local: /opt/facetorch/models/exported/predictor/fer/2/model.pt2
         repo_id: tomas-gajarsky/facetorch-fer-efficientnet-b2
-        filename: model.pt
+        filename: model.pt2
+        export_filenames_by_torch_minor:
+          '2.3': model-torch2.3.pt2
+          '2.6': model-torch2.6.pt2
+          '2.11': model-torch2.11.pt2
       device:
         _target_: torch.device
         type: ${analyzer.device}
@@ -205,11 +221,11 @@ analyzer:
         transform:
           _target_: torchvision.transforms.Compose
           transforms:
-          - _target_: torchvision.transforms.Resize            
+          - _target_: torchvision.transforms.Resize
             size:
             - 260
             - 260
-            antialias: True
+            antialias: true
           - _target_: torchvision.transforms.Normalize
             mean:
             - 0.485
@@ -246,10 +262,13 @@ analyzer:
       downloader:
         _target_: facetorch.downloader.DownloaderHuggingFace
         file_id: 1uoVX9suSA5JVWTms3hEtJKzwO-CUR_jV
-        path_local: /opt/facetorch/models/torchscript/predictor/au/1/model.pt # str
+        path_local: /opt/facetorch/models/exported/predictor/au/1/model.pt2
         repo_id: tomas-gajarsky/facetorch-au-opengraph
-        filename: model.pt
-      native_model_class: facetorch.analyzer.predictor.au_model.OpenGraphAU
+        filename: model.pt2
+        export_filenames_by_torch_minor:
+          '2.3': model-torch2.3.pt2
+          '2.6': model-torch2.6.pt2
+          '2.11': model-torch2.11.pt2
       device:
         _target_: torch.device
         type: ${analyzer.device}
@@ -258,11 +277,11 @@ analyzer:
         transform:
           _target_: torchvision.transforms.Compose
           transforms:
-          - _target_: torchvision.transforms.Resize        
+          - _target_: torchvision.transforms.Resize
             size:
             - 224
             - 224
-            antialias: True
+            antialias: true
           - _target_: torchvision.transforms.Normalize
             mean:
             - 0.485
@@ -333,9 +352,13 @@ analyzer:
       downloader:
         _target_: facetorch.downloader.DownloaderHuggingFace
         file_id: 1Xl4ilNCU_DgKNhITrXb3UyQUUdm3VTKS
-        path_local: /opt/facetorch/models/torchscript/predictor/va/1/model.pt
+        path_local: /opt/facetorch/models/exported/predictor/va/1/model.pt2
         repo_id: tomas-gajarsky/facetorch-va-elim
-        filename: model.pt
+        filename: model.pt2
+        export_filenames_by_torch_minor:
+          '2.3': model-torch2.3.pt2
+          '2.6': model-torch2.6.pt2
+          '2.11': model-torch2.11.pt2
       device:
         _target_: torch.device
         type: ${analyzer.device}
@@ -344,11 +367,11 @@ analyzer:
         transform:
           _target_: torchvision.transforms.Compose
           transforms:
-          - _target_: torchvision.transforms.Resize            
+          - _target_: torchvision.transforms.Resize
             size:
             - 224
             - 224
-            antialias: True
+            antialias: true
           - _target_: torchvision.transforms.Normalize
             mean:
             - 0.485
@@ -375,15 +398,19 @@ analyzer:
         - arousal
         offsets:
         - 0
-        - 0    
+        - 0
     deepfake:
       _target_: facetorch.analyzer.predictor.FacePredictor
       downloader:
         _target_: facetorch.downloader.DownloaderHuggingFace
         file_id: 1GjDTwQpvrkCjXOdiBy1oMkzm7nt-bXFg
+        path_local: /opt/facetorch/models/exported/predictor/deepfake/1/model.pt2
         repo_id: tomas-gajarsky/facetorch-deepfake-efficientnet-b7
-        filename: model.pt
-        path_local: /opt/facetorch/models/torchscript/predictor/deepfake/1/model.pt
+        filename: model.pt2
+        export_filenames_by_torch_minor:
+          '2.3': model-torch2.3.pt2
+          '2.6': model-torch2.6.pt2
+          '2.11': model-torch2.11.pt2
       device:
         _target_: torch.device
         type: ${analyzer.device}
@@ -392,11 +419,11 @@ analyzer:
         transform:
           _target_: torchvision.transforms.Compose
           transforms:
-          - _target_: torchvision.transforms.Resize        
+          - _target_: torchvision.transforms.Resize
             size:
             - 380
             - 380
-            antialias: True
+            antialias: true
           - _target_: torchvision.transforms.Normalize
             mean:
             - 0.485
@@ -427,9 +454,13 @@ analyzer:
       downloader:
         _target_: facetorch.downloader.DownloaderHuggingFace
         file_id: 16gNFQdEH2nWvW3zTbdIAniKIbPAp6qBA
-        path_local: /opt/facetorch/models/torchscript/predictor/align/1/model.pt
+        path_local: /opt/facetorch/models/exported/predictor/align/1/model.pt2
         repo_id: tomas-gajarsky/facetorch-align-synergynet
-        filename: model.pt
+        filename: model.pt2
+        export_filenames_by_torch_minor:
+          '2.3': model-torch2.3.pt2
+          '2.6': model-torch2.6.pt2
+          '2.11': model-torch2.11.pt2
       device:
         _target_: torch.device
         type: ${analyzer.device}
@@ -438,11 +469,11 @@ analyzer:
         transform:
           _target_: torchvision.transforms.Compose
           transforms:
-          - _target_: torchvision.transforms.Resize            
+          - _target_: torchvision.transforms.Resize
             size:
             - 120
             - 120
-            antialias: True
+            antialias: true
         device:
           _target_: torch.device
           type: ${analyzer.predictor.align.device.type}
@@ -488,16 +519,26 @@ analyzer:
       optimize_transform: false
       width: 2
       color: green
+    save:
+      _target_: facetorch.analyzer.utilizer.save.ImageSaver
+      transform: None
+      device:
+        _target_: torch.device
+        type: ${analyzer.device}
+      optimize_transform: false
   logger:
     _target_: facetorch.logger.LoggerJsonFile
     name: facetorch
-    level: 10
-    path_file: /opt/facetorch/logs/facetorch/main.log
+    level: 20
+    path_file: /opt/logs/facetorch/main.log
     json_format: '%(asctime)s %(levelname)s %(message)s'
 main:
   sleep: 3
 debug: true
+path_image: /opt/facetorch/data/input/test.jpg
 batch_size: 8
 fix_img_size: true
-return_img_data: true
+return_img_data: false
 include_tensors: true
+path_output: /opt/facetorch/data/output/test.png
+path_image_2: /opt/facetorch/data/input/test3.jpg
