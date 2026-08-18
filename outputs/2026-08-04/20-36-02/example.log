@@ -1,0 +1,2 @@
+[2026-08-04 20:36:05,760][httpx][INFO] - HTTP Request: HEAD https://huggingface.co/tomas-gajarsky/facetorch-detector-retinaface/resolve/main/model.pt "HTTP/1.1 302 Found"
+[2026-08-04 20:36:05,761][huggingface_hub.utils._http][WARNING] - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.

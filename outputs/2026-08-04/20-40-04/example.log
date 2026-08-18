@@ -1,0 +1,9 @@
+[2026-08-04 20:40:05,757][httpx][INFO] - HTTP Request: HEAD https://huggingface.co/tomas-gajarsky/facetorch-detector-retinaface/resolve/main/model.pt "HTTP/1.1 302 Found"
+[2026-08-04 20:40:05,759][huggingface_hub.utils._http][WARNING] - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-08-04 20:40:16,125][httpx][INFO] - HTTP Request: HEAD https://huggingface.co/tomas-gajarsky/facetorch-embed-resnet-50/resolve/main/model.pt "HTTP/1.1 302 Found"
+[2026-08-04 20:40:32,874][httpx][INFO] - HTTP Request: HEAD https://huggingface.co/tomas-gajarsky/facetorch-verify-adaface/resolve/main/model.pt "HTTP/1.1 302 Found"
+[2026-08-04 20:40:45,500][httpx][INFO] - HTTP Request: HEAD https://huggingface.co/tomas-gajarsky/facetorch-fer-efficientnet-b2/resolve/main/model.pt "HTTP/1.1 302 Found"
+[2026-08-04 20:40:52,984][httpx][INFO] - HTTP Request: HEAD https://huggingface.co/tomas-gajarsky/facetorch-au-opengraph/resolve/main/model.pt "HTTP/1.1 302 Found"
+[2026-08-04 20:41:19,621][httpx][INFO] - HTTP Request: HEAD https://huggingface.co/tomas-gajarsky/facetorch-va-elim/resolve/main/model.pt "HTTP/1.1 302 Found"
+[2026-08-04 20:41:24,147][httpx][INFO] - HTTP Request: HEAD https://huggingface.co/tomas-gajarsky/facetorch-deepfake-efficientnet-b7/resolve/main/model.pt "HTTP/1.1 302 Found"
+[2026-08-04 20:41:41,037][httpx][INFO] - HTTP Request: HEAD https://huggingface.co/tomas-gajarsky/facetorch-align-synergynet/resolve/main/model.pt "HTTP/1.1 302 Found"
